@@ -8,16 +8,20 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProvider;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProviderBuilder;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizedClientManager;
 import org.springframework.security.oauth2.client.web.OAuth2AuthorizedClientRepository;
+import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.client.RestTemplate;
 
 import com.microservice.UserService.Interceptors.RestTemplateInterceptor;
+
 
 @Configuration
 public class SecurityConfig {
@@ -62,15 +66,6 @@ public class SecurityConfig {
 
 	    return authorizedClientManager;
 	}
-
-	
-	
-	
-	
-	
-	
-	
-	
 	
     @Bean
     @LoadBalanced
@@ -86,6 +81,10 @@ public class SecurityConfig {
         
     }
 
+    
+
+    
+    
 
 
 }
